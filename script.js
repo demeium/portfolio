@@ -23,6 +23,24 @@
     var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');b.textContent=o?'Close':'Menu';
   });}
 
+  /* back to top */
+  var tt=document.getElementById('totop');
+  if(tt){
+    window.addEventListener('scroll',function(){tt.hidden=window.scrollY<600},{passive:true});
+    tt.addEventListener('click',function(){window.scrollTo({top:0,behavior:reduce?'auto':'smooth'})});
+  }
+
+  /* count up numbers when they scroll into view */
+  var nums=document.querySelectorAll('[data-count]');
+  if(nums.length&&!reduce&&'IntersectionObserver' in window){
+    var co=new IntersectionObserver(function(es){es.forEach(function(x){
+      if(!x.isIntersecting)return;co.unobserve(x.target);
+      var el=x.target,end=+el.getAttribute('data-count'),t0=performance.now();
+      (function step(t){var k=Math.min((t-t0)/1200,1);el.textContent=Math.round(end*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step)})(t0);
+    })},{threshold:.6});
+    nums.forEach(function(n){co.observe(n)});
+  }
+
   /* scroll progress */
   var prog=document.getElementById('prog');
   if(prog&&!reduce){
@@ -35,7 +53,7 @@
   /* reveal on scroll */
   if(!reduce&&'IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.08});
-    document.querySelectorAll('main section, .card, .rows>div, .index li').forEach(function(el,i){
+    document.querySelectorAll('main section, .card, .rows>div, .stats, .talk2').forEach(function(el,i){
       if(el.closest('.hero'))return;
       if(el.getBoundingClientRect().top<window.innerHeight)return;
       el.classList.add('rv');
