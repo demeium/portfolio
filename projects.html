@@ -1,12 +1,31 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Abdul Wasay | Projects</title>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css"></head><body>
-<nav><div class="w"><a href="index.html">Home</a><a href="projects.html" aria-current=page>Projects</a><a href="research.html">Research</a><a href="experience.html">Experience</a><a href="leadership.html">Leadership</a><a href="#contact">Contact</a></div></nav>
-
-<main class="w"><section id="projects"><h2>Projects</h2><p>Filter by area, then tap a project for details.</p><br><div id="chips"></div><div class="grid" id="cards"></div></section></main>
-<footer id="contact"><div class="w"><h2>Let’s build something</h2><p>Open to collaborations, research and opportunities.</p><br>
-<a class="btn main" href="mailto:mailtoabdulwasay@gmail.com">Email me</a><a class="btn" href="https://pk.linkedin.com/in/abwasay">LinkedIn</a></div></footer>
-<dialog id="box"><h3></h3><p></p><form method="dialog"><button class="btn">Close</button></form></dialog>
-<script src="script.js"></script></body></html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects | Abdul Wasay</title>
+<meta name="description" content="Ten engineering projects by Abdul Wasay: a badminton shuttle launcher, a quadruped robot, a medication organizer, a water tank controller as a chip and more.">
+<link rel="canonical" href="https://abdulwasay.tech/projects.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Projects | Abdul Wasay"><meta property="og:description" content="Ten engineering projects by Abdul Wasay: a badminton shuttle launcher, a quadruped robot, a medication organizer, a water tank controller as a chip and more."><meta property="og:url" content="https://abdulwasay.tech/projects.html">
+<meta name="theme-color" content="#F6F4EF">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css"><script src="theme.js"></script></head>
+<body data-page="projects">
+<div class="progress" id="prog" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+ <a class="logo" href="index.html" aria-label="Abdul Wasay, home">Abdul Wasay</a>
+ <nav id="menu" aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="ventures.html">Ventures</a></li><li><a href="projects.html" aria-current="page">Projects</a></li><li><a href="research.html">Research</a></li><li><a href="leadership.html">Leadership</a></li><li><a href="achievements.html">Achievements</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+ <div class="tools"><button class="themebtn" id="themebtn" type="button" aria-label="Switch to dark theme"><span id="themelbl">Dark</span></button>
+ <button class="menubtn" id="menubtn" type="button" aria-expanded="false" aria-controls="menu">Menu</button></div>
+</div></header>
+<div class="band"><div class="wrap"><h1 class="ph">Projects</h1></div></div>
+<main id="main" class="wrap">
+<div class="chips" role="group" aria-label="Filter projects by area"><button class="chip" type="button" data-filter="all" aria-pressed="true">All</button><button class="chip" type="button" data-filter="Robotics" aria-pressed="false">Robotics</button><button class="chip" type="button" data-filter="IoT" aria-pressed="false">IoT</button><button class="chip" type="button" data-filter="Electronics" aria-pressed="false">Electronics</button></div><section data-area="Robotics"><h2>Robotics</h2><div class="cards"><article class="card"><h3>Smart badminton shuttle launcher</h3><p class="meta">Final year project, Feb 2026 to present</p><p>A Raspberry Pi 5 with an IMX477 camera runs YOLO to track the player and the shuttle. Motors set launch power and angle. Match statistics show which court areas the player misses. The prototype is in hardware cross-checks.</p></article><article class="card"><h3>STEM robotic dog</h3><p class="meta">Sep 2025 to Jan 2026, team of 3</p><p>An 11-degree-of-freedom quadruped on ESP32 and servos, with spine and neck joints. It sits, stands, dances and walks with a trot gait, and stops on sensor triggers. Presented at INMIC 2026.</p></article><article class="card"><h3>Smart line-following robot</h3><p class="meta">Mar to Jun 2025, team of 3</p><p>A custom PID controller follows paths from 5 mm to 39 mm wide. A Simulink hardware-in-the-loop setup tunes it. Telemetry goes to an SD card and a mobile app.</p></article><article class="card"><h3>Autonomous logistics robot for NERC 2026</h3><p class="meta">Feb to Jun 2026, team of 3</p><p>A working prototype with line tracking, ultrasonic, TCRT5000, encoder and TCS3200 sensors for color sorting. I sourced components, built line tracking and designed the PCB. The team did not enter the competition.</p></article></div></section><section data-area="IoT"><h2>IoT</h2><div class="cards"><article class="card"><h3>Demetronics water tank system</h3><p class="meta">2023 to present</p><p>A level monitor for home tanks and a pump controller, in 13+ homes. See the ventures page.</p><p class="links"><a href="ventures.html">Ventures page</a></p></article><article class="card"><h3>Smart modular medication organizer</h3><p class="meta">Sep 2025 to Jan 2026, team of 3</p><p>An ESP-based organizer with up to 10 detachable compartments, each with an LED and a button, and a web and mobile app for patient and guardian. Tests showed 92.8% inventory accuracy and 1.4 Wh daily power use.</p><p class="links"><a href="https://doi.org/10.1016/j.smhl.2026.100729" target="_blank" rel="noopener noreferrer">Published paper</a></p></article><article class="card"><h3>Vehicle authorization gate</h3><p class="meta">Mar to Jun 2025, semester project</p><p>An ESP32 camera reads a license plate and a pneumatic gate opens for authorized vehicles.</p></article><article class="card"><h3>Low-cost 3D scanner</h3><p class="meta">Research, paper in first revision</p><p>A tri-axis time-of-flight scanner that turns solid objects into 3D models for CAD.</p></article></div></section><section data-area="Electronics"><h2>Electronics</h2><div class="cards"><article class="card"><h3>Water management IC</h3><p class="meta">Dec 2024 to Jan 2025, team of 3</p><p>The Demetronics tank control logic written in Verilog as one chip, verified on an FPGA and synthesized for ASIC. The paper is under peer review.</p></article><article class="card"><h3>Solar micro-inverter</h3><p class="meta">2025</p><p>A micro-inverter with MPPT and PWM for solar panels, plus a 12V to 5V converter and a voltage multiplier.</p></article></div></section><p class="prose">At Embotics (Jun to Sep 2025) I designed the PCBs and schematics for an industrial PET recycling machine, synced the conveyor module to the main control board, and worked with the vision and mechanical teams on bottle detection and testing.</p>
+</main>
+<footer class="foot"><div class="wrap">
+ <ul class="flinks"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="ventures.html">Ventures</a></li><li><a href="projects.html">Projects</a></li><li><a href="research.html">Research</a></li><li><a href="leadership.html">Leadership</a></li><li><a href="achievements.html">Achievements</a></li><li><a href="contact.html">Contact</a></li></ul>
+ <p class="bigmail"><a href="mailto:mailtoabdulwasay@gmail.com">mailtoabdulwasay@gmail.com</a></p>
+ <p class="fcontact"><a href="tel:+923261842966">Call +92 326 1842966</a> · <a href="https://wa.me/923261842966" target="_blank" rel="noopener noreferrer">WhatsApp</a> · <a href="https://pk.linkedin.com/in/abwasay" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
+ <p class="copy">&copy; 2026 Abdul Wasay. Islamabad, Pakistan.</p>
+</div></footer>
+<script src="script.js" defer></script></body></html>
